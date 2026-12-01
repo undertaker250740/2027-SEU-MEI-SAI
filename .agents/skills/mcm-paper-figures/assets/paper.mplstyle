@@ -1,0 +1,24 @@
+figure.figsize: 6.4, 3.5
+figure.constrained_layout.use: True
+figure.facecolor: white
+axes.facecolor: white
+axes.edgecolor: 354052
+axes.labelcolor: 243043
+axes.linewidth: 0.75
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['235789', 'AC4A20', '28766D', '6F4C85', '566371'])
+font.family: DejaVu Sans
+font.size: 9
+axes.labelsize: 9
+axes.titlesize: 10
+xtick.labelsize: 8
+ytick.labelsize: 8
+xtick.color: 354052
+ytick.color: 354052
+legend.fontsize: 8
+legend.frameon: False
+lines.linewidth: 1.45
+lines.markersize: 4.5
+savefig.dpi: 300
+pdf.fonttype: 42

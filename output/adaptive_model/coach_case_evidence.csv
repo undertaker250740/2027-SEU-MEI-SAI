@@ -1,0 +1,3 @@
+﻿noc,programme,case_year,observed_medals_year,observed_medals_next,matched_gap_year,matched_gap_next,pre_period_gap_sd_share,placebo_teams,placebo_upper_tail_share,peer_nocs
+USA,Women's indoor volleyball,2008,1.0,1.0,1.0,0.9005623342168416,0.0,9,0.1,GER|KOR|ITA|KEN|JPN
+CHN,Women's indoor volleyball,2016,1.0,0.0,0.4846929549241218,-0.5153070450758781,0.13627393894675557,8,0.2222222222222222,RUS|CUB|ITA|DOM|KOR

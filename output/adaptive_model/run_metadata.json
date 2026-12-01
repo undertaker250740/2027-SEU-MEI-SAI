@@ -1,0 +1,48 @@
+{
+  "season": 2028,
+  "programme_assumption": "2024 programme, with baseline historical eligibility",
+  "medal_supply": {
+    "gold": 329,
+    "all": 1044
+  },
+  "candidate_delegations": 208,
+  "first_medal_candidates": 65,
+  "first_medal_expected_analytic": 2.9837807919068062,
+  "first_medal_expected_simulated": 2.9938,
+  "first_medal_mode": 3,
+  "first_medal_mode_probability": 0.2336,
+  "first_medal_interval_90": [
+    1,
+    6
+  ],
+  "host_sensitivity": {
+    "noc": "USA",
+    "gold_total_with_host": [
+      44.43859833028398,
+      134.4391509708529
+    ],
+    "gold_total_without_host": [
+      39.1243221919178,
+      123.64870313266084
+    ]
+  },
+  "params": {
+    "recency_decay": 0.25,
+    "sport_prior_weight": 0.002,
+    "national_anchor_strength": 1.0
+  },
+  "dirichlet_concentration": 50.0,
+  "first_medal_calibration_factor": 2.3641699541190766,
+  "simulations": 10000,
+  "seed": 2025,
+  "adaptive": {
+    "expert_strengths": {
+      "national": 0.3,
+      "athlete": 1.5,
+      "grey": 0.75
+    },
+    "grey_accepted_channels": 5,
+    "athletes_one_edition": 4161,
+    "athletes_considered": 6574
+  }
+}

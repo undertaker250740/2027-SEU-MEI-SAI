@@ -1,0 +1,532 @@
+% 2025 MCM Problem C manuscript. Set the official control number below before formal submission.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.82in,headheight=16pt,headsep=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{193B59}
+\definecolor{teal}{HTML}{28766D}
+\definecolor{ruleblue}{HTML}{A4B6C4}
+\definecolor{wash}{HTML}{EDF4F7}
+\definecolor{muted}{HTML}{4B5D6E}
+\newcommand{\teamnumber}{Pending}
+\newcommand{\papertitle}{Forecasting the Olympic Medal Table}
+\newcommand{\papersubtitle}{Reliability-Weighted Evidence and Joint Medal Allocation for Los Angeles 2028}
+\newcommand{\pct}[1]{#1\%}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\graphicspath{{../output/adaptive_model/figures/}{paper_figures/}}
+\hypersetup{pdftitle={Forecasting the Olympic Medal Table: Reliability-Weighted Evidence and Joint Medal Allocation},
+  pdfsubject={2025 MCM Problem C},colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=navy}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.5ex plus -.6ex minus -.2ex}{1.2ex}{\normalfont\Large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.5ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{navy}}}
+\def\ps@mcmlayout{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\small\textsf{2025 MCM \enspace / \enspace Problem C}\hfil
+  \small\textsf{Team \teamnumber\enspace / \enspace Page \thepage}}\vskip2pt\hrule height.45pt}}%
+  \let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \begingroup\small\raggedright\leftskip=5pt\rightskip=5pt
+  \noindent\textcolor{navy}{\textbf{#1.}}\enspace #2\par\endgroup
+  \vskip\belowcaptionskip}
+\newenvironment{paperinline}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\def\@captype{#1}}{\end{minipage}\par\medskip}
+\makeatother
+\pagestyle{mcmlayout}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.44em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\raggedbottom
+\NewDocumentCommand{\paperfigure}{O{.97} O{!htbp} m m m}{%
+  \begin{paperinline}{figure}
+  \includegraphics[width=#1\linewidth]{#3}
+  \caption{#4}\label{fig:#5}\end{paperinline}}
+\newcommand{\summarynumber}[2]{\begin{minipage}[t]{.302\linewidth}\centering
+  {\fontsize{23}{26}\selectfont\bfseries\color{navy}#1\par}\smallskip
+  {\small\textsf{\color{muted}#2}\par}\end{minipage}}
+\newcommand{\ForecastPageHeader}[1]{%
+  {\small\textbf{#1}\enspace Entries are expected counts with central 90\% prediction intervals.\par}\medskip}
+\newenvironment{ForecastColumn}{%
+  \begin{minipage}[t]{.491\linewidth}\fontsize{9.3}{11.2}\selectfont
+  \setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.21}%
+  \begin{tabular*}{\linewidth}[t]{@{\extracolsep{\fill}}llrr@{}}\toprule
+  \textbf{NOC} & \textbf{Delegation} & \textbf{Gold [PI]} & \textbf{Total [PI]}\\\midrule
+}{\bottomrule\end{tabular*}\end{minipage}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\begin{minipage}[t]{.24\linewidth}\centering
+  \small\textsf{Problem Chosen}\par\large\bfseries C
+\end{minipage}\hfill
+\begin{minipage}[t]{.44\linewidth}\centering
+  \small\textsf{2025 MCM/ICM}\par\large\bfseries Summary Sheet
+\end{minipage}\hfill
+\begin{minipage}[t]{.24\linewidth}\centering
+  \small\textsf{Team Control Number}\par\large\bfseries \teamnumber
+\end{minipage}
+\vspace{.72em}
+\par\noindent\textcolor{ruleblue}{\rule{\linewidth}{.6pt}}
+\vspace{.65em}
+\begin{center}
+  {\fontsize{24}{28}\selectfont\bfseries\color{navy}\papertitle\par}
+  \smallskip
+  {\large\papersubtitle\par}
+\end{center}
+{\centering\includegraphics[width=.88\linewidth,trim=0 220bp 0 229bp,clip]{stadium_and_sprinters.png}\par}
+\vspace{-.2em}
+\summarynumber{44.44}{Expected U.S. gold medals}\hfill
+\summarynumber{2--3}{Closest first-medal counts}\hfill
+\summarynumber{[1, 6]}{90\% first-medal interval}
+\medskip
+\par\noindent\textcolor{ruleblue}{\rule{\linewidth}{.6pt}}
+
+\textbf{Model contribution.}
+We simulate a complete medal table by allocating each sport's available medals across delegations. The same draws yield the 2028 leaderboard and first-medal probabilities. Changing the event mix within this framework reveals which delegations gain medal share and how much of the change comes from the overall supply.
+
+\textbf{Forecast and validation.}
+With the Paris program and historical eligibility, the U.S. leads with 44.44 golds (90\% prediction interval [33, 57]) and 134.44 total medals ([111, 159]). China follows with 36.85 golds ([27, 47]) and 88.50 total medals ([70, 108]). Combining evidence improves probabilistic forecasts over the sport-and-national baseline in the rolling comparison. Fixed global weights score slightly better than adaptive weights. The appendix gives the reference forecast for 208 codes.
+
+\textbf{First medals and event choices.}
+Two and three first-time medalists are nearly equally likely (22.51\% and 23.36\%). Alternative first-medal rates give means from 2.53 to 4.79. Reallocating eight events adds 3.61 expected U.S. medals: redistribution contributes +4.00, and a slightly smaller medal pool contributes $-0.39$. In this scenario, Australia gains in total medals while losing a small share of gold.
+
+\textbf{Investment and downside risk.}
+Matched comparisons show mixed results across the two volleyball cases. If half the log-odds gain from selected positive windows transfers, the projected gains are 1.84 medals in Japanese fencing, 1.66 in Cuban wrestling, and 1.64 in New Zealand cycling. Medal concentration alone gives an imprecise estimate of downside risk. Committees can use program and roster scenarios to stress-test medal targets.
+
+\medskip
+{\small\textbf{Keywords}\enspace Olympic medals, adaptive weighting, Dirichlet--multinomial, first medals, rolling validation}
+
+\clearpage
+{\small\tableofcontents}
+\smallskip
+\noindent\textcolor{ruleblue}{\rule{\linewidth}{.6pt}}\par\medskip
+\noindent\begin{minipage}[c]{.18\linewidth}\centering
+  \includegraphics[width=.91\linewidth,trim=310bp 90bp 310bp 85bp,clip]{medal_and_track.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.77\linewidth}
+  {\large\bfseries\color{navy} Reading the evidence}\par\smallskip
+  \small
+  Figures~\ref{fig:validation-size} and~\ref{fig:first-calibration} show where the forecasts are least reliable. Appendix~\ref{app:forecast} lists the forecast and prediction intervals for every modeled delegation.
+\end{minipage}
+\clearpage
+
+\section{Problem and model contributions}
+The Olympic program imposes a supply constraint. A forecast for one delegation affects the opportunities available to others, and the strength of a delegation depends on which sports supply those opportunities. The 2025 MCM problem asks for gold and total medals in Los Angeles, including teams without a historical medal, and for an assessment of sport selection, coaching, and a further decision-relevant pattern \cite{comap2025}. We use a common allocation model for all these questions. Separate estimates of gold and other medals allow each draw to yield a consistent total.
+
+Two approaches in prior solutions informed the design. Team 2505964 built its allocation from athletes and events. Team 2507817 used national predictors and a dedicated first-medal classifier \cite{team2505964,team2507817}. We retain a sport-level unit because future entries are unavailable and athlete data contain missing event results. The main forecast uses the Paris 2024 event program, the latest in the supplied data.
+
+\paragraph{Three contributions.}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+  \item \textbf{Joint forecasts within a fixed medal budget.} We simulate a complete Games so the leaderboard and first-medal odds reflect the same allocation. Comparing event programs separates changes in overall supply from changes in each delegation's share.
+  \item \textbf{Local evidence weights.} Local reliability varies by delegation, sport, and medal class. A matched rolling comparison tests the value of choosing global weights by edition and adding a screened grey trend.
+  \item \textbf{Athlete evidence adjusted for likely return.} The same candidate athletes enter both sides of a posterior-to-peer ratio. The ratio contributes evidence about their relative performance, while the sport baseline already incorporates participation volume.
+\end{enumerate}
+
+\begin{paperinline}{figure}\centering
+\begin{tikzpicture}[
+    node distance=6mm and 3mm,
+    topbox/.style={draw=ruleblue,fill=wash,rounded corners=2pt,
+       font=\small\sffamily,align=center,minimum height=11mm,text width=3.16cm},
+    mainbox/.style={draw=navy,fill=navy,text=white,rounded corners=2pt,
+       font=\small\sffamily\bfseries,align=center,minimum height=10mm,text width=8.8cm},
+    resultbox/.style={draw=teal,fill=white,rounded corners=2pt,
+       font=\small\sffamily,align=center,minimum height=10mm,text width=4.1cm},
+    arrow/.style={-{Latex[length=2mm]},line width=.75pt,draw=navy}]
+  \node[topbox] (projects) {Sport history\\and medal supply};
+  \node[topbox,right=of projects] (national) {National\\sporting strength};
+  \node[topbox,right=of national] (athletes) {Return-weighted\\athlete evidence};
+  \node[topbox,right=of athletes] (grey) {Grey trend with\\diagnostic screening};
+  \node[mainbox] (combine) at ([yshift=-15mm]$(national.south)!.5!(athletes.south)$)
+       {Reliability-weighted shares\\by delegation, sport, and medal class};
+  \node[mainbox,below=of combine] (draws) {First-medal calibration and joint medal allocation};
+  \node[resultbox,below=7mm of draws,xshift=25mm] (first)
+       {First-medal probabilities\\and joint count distribution};
+  \node[resultbox,below=7mm of draws,xshift=-25mm] (table)
+       {Gold and total medal forecasts\\with prediction intervals};
+  \draw[arrow] (projects.south) |- ([xshift=-34mm,yshift=3mm]combine.north) -- ([xshift=-34mm]combine.north);
+  \draw[arrow] (national.south) -- ([xshift=-18mm]combine.north);
+  \draw[arrow] (athletes.south) -- ([xshift=18mm]combine.north);
+  \draw[arrow] (grey.south) |- ([xshift=34mm,yshift=3mm]combine.north) -- ([xshift=34mm]combine.north);
+  \draw[arrow] (combine) -- (draws);
+  \draw[arrow] (draws.south -| table.north) -- (table.north);
+  \draw[arrow] (draws.south -| first.north) -- (first.north);
+\end{tikzpicture}
+\caption{The forecasting model. At each held-out Games, all four evidence sources and weights are built using earlier editions. The same simulated allocation yields both outputs.}\label{fig:workflow}
+\end{paperinline}
+
+\section{Data and assumptions}
+All estimators use the five COMAP CSV files \cite{comap2025}. The official medal table supplies the target and delegation medal history. Athlete records supply participation and sport-level outcomes. The hosts table marks the home delegation. The event-program table gives sport and discipline medal opportunities. The data dictionary guides interpretation of the fields. The forecasting panel uses editions from 1992 through 2024, and the official history back to 1896 identifies first medals. We use the edition labels in the dataset, including Tokyo 2020.
+
+\textbf{Record reconciliation.} We resolve names within each edition. Lebanon changes from LIB to LBN in the data, so we use LBN for both. This preserves its historical medals and prevents a duplicate forecast or a spurious first-medal candidate. We retain distinct codes for neutral and historical categories. We deduplicate athlete awards by edition, sport, delegation, discipline, event, and color so a team award enters once. In Paris, the athlete file reconstructs 1,022 of 1,039 medals across the 91 codes in the official medal table. The official table anchors national totals, and athlete records supply sport-level patterns.
+
+The independent source audit shows why national totals and sport records require separate roles. Beijing 2008 differs by only one medal in aggregate, but misses 33 and overcounts 32 across delegations. London 2012 matches in aggregate while 29 missed medals offset 29 excess medals. The Paris audit finds exact agreement in all three colors for 83 of 91 medal-winning delegations. Five athlete-record medals for neutral athletes are outside this comparison.
+
+\paperfigure[.92][H]{source_reconciliation.pdf}{Independent comparison of athlete-derived and official medals. The left panel separates shortfalls, excesses, and the net gap within each official list. The right panel shows the percentage of official medal-winning delegations that match in all three colors.}{source-check}
+
+\textbf{Eligibility and supply.} The candidate roster includes delegations observed in one or more of the previous three Games, with the host included. The 2028 scenario retains the neutral and refugee categories as special entries and excludes obsolete labels. A special entry cannot count as a first-time national medalist. The model estimates historical non-gold awards per event in each sport, with a minimum of two per event after aggregating rates. The forecast allocates 329 gold and 715 non-gold medals. It permits dispersion across delegations within a sport and does not model entry limits in individual events.
+
+\textbf{Forecast information.} At each historical origin we use the last available event program and only earlier outcomes to fit or select prediction parameters. The 2028 results use the 2024 program and an assumed roster because the data provided contain no later event schedule or confirmed athlete list. Host and event changes are varied independently where the purpose is to isolate their contribution within the model.
+
+\section{Adaptive fixed-pool forecasting model}
+\subsection{Sport baseline and home adjustment}
+Let $i$ denote a delegation, $s$ a sport, $c$ either gold ($g$) or non-gold ($o$), and $t$ the forecast edition. We suppress $t$ where a quantity refers to one forecast origin. Let $M_{sc}$ be the number of available medals, $P_{isc}$ the calibrated sport baseline, and $\pi_{isc}$ the final share. Normalization is over delegations within a sport and medal class and is written $\mathcal N_i$.
+
+The sport baseline gives recent editions more weight. If $B_{isc}$ is an exponentially weighted historical medal count and $E_{is}$ the corresponding weighted exposure, the starting estimate combines $\mathcal N_i(B)$ with $\mathcal N_i(\sqrt E)$ using shrinkage weight $\eta$. The shrinkage term supplies plausible chances to participating teams with little medal history. We then adjust for home advantage and compare the aggregate implied share to a national target derived from the official medal table. The blended target uses medal shares with a small participation prior. The ratio of target to implied share is stabilized, clipped to $[0.25,4]$, and applied as a multiplicative calibration before renormalization.
+
+For each prior edition, we compare the host's actual results with its forecast under unit home weights. We shrink the median residual toward zero and convert the implied change in share into an odds multiplier. Re-estimating at each forecast origin prevents the current Games from influencing its own host coefficient. In the final run the annual decay per edition is $0.25$, $\eta=0.002$, and the official total calibration exponent is $1.0$.
+
+\subsection{Evidence sources and reliability}
+\paperfigure[.85][H]{local_evidence_weights.pdf}{Four 2028 gold-medal cells illustrating the weights in Equation~\eqref{eq:mix} before normalizing the combined shares across delegations. Italy's gold trend passes the diagnostics and adds weight to fencing. The other examples receive zero grey-trend weight.}{local-weights}
+
+{\interlinepenalty=10000
+\textbf{National strength.} A ridge regression predicts $\log(1+\text{medals})$ from past medal counts, participation, sport coverage, trend, diversity, and medals per athlete. Earlier training editions receive exponentially declining weights. We convert predictions to shares and project them into sports by historical participation. The national source receives more weight when a delegation has a short history in that sport.\par}
+
+\textbf{Athlete contribution.} For an athlete who appeared in $n$ observed editions and won the relevant class of medal in $y$ of them, a same-sport, same-sex prior rate $q$ gives a posterior probability
+\begin{equation}
+  \widehat p = \frac{y+4q}{n+4}.
+\end{equation}
+The calculation uses the number of prior appearances available at the forecast origin. The procedure follows a shrinkage principle used in sports prediction \cite{brown}. We score recent identifiable individual competitors using estimated return probabilities from past transitions. The ratio compares their posterior expectations with the peer prior expectations for the same candidates, both weighted by return chances. A smoothing term of $0.20$ and clipping to $[0.50,2.00]$ stabilize the ratio. Reliability increases with the amount of observed history, with a further discount for a single appearance and for team-heavy sports. Because the same entrants are included on both sides of the ratio, the athlete source adjusts their estimated relative quality while the sport baseline accounts for participation volume.
+
+\textbf{Grey trend.} We consider a GM(1,1) forecast from up to five prior shares within each delegation and medal class. The sequence must be positive and contain at least four editions. For length $n$, adjacent ratios must lie strictly between $\exp(-2/(n+1))$ and $\exp(2/(n+1))$. We fit the accumulated series using least squares, screen the extrapolation for instability, and use a one-step hindcast against the previous-value forecast when a fifth observation is available. A failed gate sets the local trend contribution to zero. Only five delegation--medal series passed all checks for the 2028 forecast.
+
+\textbf{Combination.} Let $X^{(k)}_{isc}$ denote the projected evidence from source $k$, with $k \in \{N,A,G\}$ for national, athlete, and grey evidence. A global coefficient $a_k$ selected from past validation and the local reliability $\rho^{(k)}_{isc}$ form the weight $w^{(k)}_{isc}=a_k\rho^{(k)}_{isc}$. The pre-calibration shares are
+\begin{equation}
+  \widetilde{\pi}_{isc}
+  =\mathcal N_i\!\left(\frac{P_{isc}+\sum_k w^{(k)}_{isc}X^{(k)}_{isc}}
+                            {1+\sum_k w^{(k)}_{isc}}\right).
+  \label{eq:mix}
+\end{equation}
+The final global coefficients are $(a_N,a_A,a_G)=(0.30,1.50,0.75)$. They multiply different reliability values and do not directly represent each source's share of the forecast. For example, a grey coefficient of $0.75$ has no effect on any rejected channel. Figure~\ref{fig:evidence} shows the scarcity of admissible grey trends and the contribution of historical athlete outcomes to conditional prediction.
+
+The weights also vary where the grey branch is inactive. In aquatics, athlete evidence receives about 23\% of the local combination for Afghanistan and 13\% for the United States. These figures describe evidence weights, separate from either team's chance of winning a medal. They show how the same model can use different information for different entries.
+
+\paperfigure[.85][H]{06_adaptive_evidence.pdf}{Grey trend diagnostic pass rates, and athlete medal-probability accuracy among athletes who actually returned. Brier scores are pooled across the six rolling forecasts with weights equal to returning-athlete counts.}{evidence}
+
+\subsection{First-medal calibration and joint simulation}
+Let $F_t$ be the eligible, historically medal-less delegations, excluding special entries. We select a multiplier $\lambda_t$ for their sport shares by minimizing first-medal log loss on earlier editions with penalty $0.25(\log\lambda_t)^2$. The 2028 multiplier is $2.364$. Renormalizing after the multiplier preserves the entire medal pool.
+\begin{equation}
+   \pi_{isc}=\mathcal N_i\!\left(
+             \widetilde{\pi}_{isc}\lambda_t^{\mathbf 1\{i\in F_t\}}
+                           \right).
+\end{equation}
+
+\paperfigure[.86][H]{fixed_pool_example.pdf}{Illustration of why the first-medal calibration and medal table stay consistent. A hypothetical multiplier of two raises one candidate's share of a ten-medal pool. Renormalization redistributes the existing expected medals and preserves the pool.}{allocation-example}
+
+For each $(s,c)$, we draw a vector of shares and then award an integer number of medals. Conditional on the fitted inputs, different sport--medal pools are sampled independently:
+\begin{equation}
+  \boldsymbol\theta_{sc}\sim\operatorname{Dirichlet}(\kappa\boldsymbol\pi_{sc}),
+  \qquad
+  \boldsymbol Y_{sc}\mid\boldsymbol\theta_{sc}
+     \sim\operatorname{Multinomial}(M_{sc},\boldsymbol\theta_{sc}).
+  \label{eq:simulate}
+\end{equation}
+Zero-share delegations are outside the support of the Dirichlet draw. We select $\kappa$ by earlier interval scores, with $50$ used for Los Angeles. The Dirichlet draw permits extra variation in the realized shares. Joint allocations induce dependence between delegations competing in the same medal pool. In each draw, gold counts sum over sports and total counts sum over both medal classes. The expected class-$c$ medals are $\sum_s M_{sc}\pi_{isc}$. The 5th and 95th percentiles of the draws form the central prediction intervals.
+
+The beta-binomial marginal of Equation~\eqref{eq:simulate} supplies the exact probability of zero awards to $i$ in one cell. Therefore,
+\begin{equation}
+  \Prb(i\text{ wins its first medal})
+  =1-\prod_{s,c}\prod_{h=0}^{M_{sc}-1}
+       \left(1-\frac{\kappa\pi_{isc}}{\kappa+h}\right),\qquad i\in F_t.
+  \label{eq:first}
+\end{equation}
+The count $K$ of first-time medalists sums the indicators within each joint draw. Its expectation is the sum of Equation~\eqref{eq:first} over candidates. The simulated and analytic means are 2.9938 and 2.9838, respectively. We verify the fixed gold and non-gold totals in every draw.
+
+\section{Rolling validation}
+We replay six Games from Athens 2004 through Paris 2024 in chronological order. Each replay uses earlier data for estimation, parameter selection, and event supply. A cutoff test masks later inputs and reproduces fitted sport shares and first-medal probabilities at every origin. We evaluate count forecasts on the union of eligible codes, observed participants, and medal winners. We score first-medal probabilities on the candidate set defined before each Games. Paris informed development and is an exploratory out-of-time comparison.
+
+\begin{paperinline}{table}
+\centering
+\small
+\caption{Rolling validation over the six Summer Games from 2004 to 2024. MAE is measured in medals per delegation. Paris results are exploratory because they informed model development.}
+\label{tab:rolling-validation}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Mean gold & Mean total & Paris gold & Paris total & Paris Brier \\
+\midrule
+Previous Games & 0.671 & 1.495 & 0.673 & 1.720 & -- \\
+National random forest & 0.726 & 1.668 & 0.739 & 1.800 & -- \\
+Sport shares & 0.664 & 1.487 & 0.657 & 1.631 & 0.0577 \\
+Sport shares with national calibration & 0.655 & 1.457 & 0.662 & 1.603 & 0.0577 \\
+Adaptive joint model & 0.652 & 1.470 & 0.660 & 1.615 & 0.0555 \\
+\bottomrule
+\end{tabular}
+\end{paperinline}
+
+\paperfigure[.92][H]{rolling_backtest_redrawn.pdf}{Gold and total medal MAE at each held-out Games for the adaptive model and two baselines. The shading identifies Tokyo 2020, where total-medal error is highest for all three methods.}{backtest}
+
+\textbf{Point forecasts and distributions.} The adaptive model gives the lowest mean gold MAE in Table~\ref{tab:rolling-validation} (0.652). The national-calibrated sport model gives the lowest total MAE (1.457). To score entire marginal distributions we use $\operatorname{CRPS}(F,y)=\E_F|X-y|-\tfrac12\E_F|X-X'|$, where $X$ and $X'$ are independent draws from $F$.
+
+The adaptive model improves CRPS over the calibrated anchor in six editions for gold and four for total medals. The average gain survives excluding any one edition. Marginal medians also improve MAE against that anchor (gold, 0.625 to 0.617; total, 1.422 to 1.416). We publish expectations because they sum to the fixed supply.
+
+\textbf{Matched source ablation.}
+We compare the calibrated sport-and-national anchor, fixed global coefficients $(0.30,0.50,0.25)$ with the same local reliability weights, adaptive coefficients with the grey branch disabled, and the full adaptive model. Each variant refits its own first-medal multiplier using earlier Games. They share the forecast roster, program, evaluated records, historical dispersion, and 10,000 draws per origin.
+
+\begin{paperinline}{table}
+\caption{Mean scores across six rolling Games with matched calibration. The strong-team column uses teams that won at least 20 medals at the previous Games. Lower is better.}
+\label{tab:matched-ablation}
+\small\begin{tabular}{lrrrr}\toprule
+Variant & Gold CRPS & Total CRPS & Strong total CRPS & Total MAE\\\midrule
+\input{revision_tables/ablation_rows.tex}
+\end{tabular}
+\end{paperinline}
+
+\paperfigure[.93][H]{paired_crps.pdf}{Paired CRPS differences for the full adaptive and fixed-weight variants. Positive values favor fixed global weights. Both variants retain the same local reliability mechanism.}{crps}
+
+Fixed global weights achieve the lowest average CRPS for both medal measures. They improve total-medal CRPS in five Games and tie in 2004. The largest differences occur in 2008 and 2016. Gold scores are closer, and the adaptive variant leads in 2008. Removing the grey trend changes the averages little.
+
+\subsection{Forecast errors and intervals by delegation size}
+An independent replay matched the metrics for all six Games. Weighting each of the 1,251 delegation--edition records equally yields MAE of 0.652 gold and 1.472 total medals. The previous-table baseline yields 0.671 and 1.498. Table~\ref{tab:rolling-validation} weights editions equally.
+
+\paperfigure[.96][H]{validation_by_prior_size.pdf}{Error and coverage for four groups defined by prior medal counts. Panel A connects the adaptive and previous-Games MAE and labels their relative change. Panel B compares gold and total coverage with the nominal 90\% target.}{validation-size}
+
+For the 78 records with at least 20 previous-Games medals, the adaptive forecast reduces total-medal MAE from 8.81 to 7.87, but the nominal 90\% intervals cover only 84.6\% for each medal measure. Pooled coverage across 1,251 records is 95.0\% for gold and 92.2\% for total medals. Where the previous count was zero ($n=745$), repeating the previous table yields lower total MAE (0.282 versus 0.353).
+
+\paperfigure[.95][H]{paris_prediction_errors.pdf}{Errors for 211 Paris records. Panel A distinguishes interval misses by medal count. Panel B shows the largest absolute errors and flags codes without a Paris athlete record.}{paris-errors}
+
+In Paris, the largest total error is for ROC, which has 52.2 predicted medals and no observed entrant under that code. Across six replays, 34 eligibility mismatches account for 2.7\% of evaluated records and 12.4\% of total absolute medal error. Among the 1,217 records both forecast-eligible and observed, total-medal interval coverage is 92.7\%. These results quantify how much a code-based eligibility rule can affect validation.
+
+\textbf{Participation and conditional accuracy.} The 34 mismatches split into 22 forecast-eligible codes that did not appear and 12 observed codes left outside the forecast roster. Their combined total MAE is 6.73 medals, compared with 1.33 for the 1,217 records that are both forecast-eligible and observed. The conditional figures help locate the error. A real forecast also needs to account for the uncertain entry list.
+
+\textbf{Strong-team interval stress test.} We compare the published interval with two rolling expansions on the same five editions (65 records). The uniform margin uses rank $\lceil 0.9(n+1)\rceil$ among prior miss distances, including zero for hits. The scaled margin first divides each miss distance by the square root of the interval width (floored at one), then rescales it for the forecast interval and rounds up. Both use completed earlier Games and clip the lower endpoint at zero.
+
+\begin{paperinline}{table}
+\caption{Strong-team interval diagnostics on the same 65 records. Lower interval scores are better. The score is the interval width plus 20 times the distance outside it.}
+\label{tab:strong-intervals}
+\small\begin{tabular}{lrrrr}\toprule
+Method & Gold coverage & Gold score & Total coverage & Total score\\\midrule
+\input{revision_tables/coverage_rows.tex}
+\end{tabular}
+\end{paperinline}
+
+Both expansions improve gold coverage and score. They increase total coverage to 86.2\%, with wider intervals and higher scores. The main forecast retains the reference intervals. Strong-team medal targets should be stress-tested across the roster and program scenarios as well as against the within-scenario intervals.
+
+\subsection{First-medal reliability}
+With the pre-calibration shares and dispersion fixed, the first-medal multiplier raises the expected count from 10.68 to 17.25 across 461 eligible records, versus 25 observed. Pooled Brier score drops from 0.05163 to 0.05078, and log loss from 0.21894 to 0.20654. A historical-frequency baseline gives a five-edition Brier score of 0.05436, versus 0.05352 for the joint model. The joint model wins four comparisons and loses in Paris. The model still understates first-medal incidence, and the eligibility rule misses one actual first medal (Kosovo in 2016).
+
+\paperfigure[.96][H]{first_medal_calibration.pdf}{First-medal calibration in the six rolling forecasts. Panel A compares model expectations before and after calibration with observed counts. Panel B pairs mean predictions with observed rates within each occupied calibrated probability bin. Labels report sample sizes and percentage-point gaps.}{first-calibration}
+
+A roster-size-dependent calibration fitted on earlier editions loses to the common multiplier in every edition where both can be estimated. Its mean Brier score rises from 0.05037 to 0.05079 across six editions. We retain the common multiplier.
+
+\clearpage
+\section{Los Angeles 2028 medal forecast}
+\subsection{Leaderboard and likely changes}
+We retain the original adaptive forecast as the common 2028 reference for the scenario comparisons. The fixed-weight variant provides a model sensitivity check: expected totals change from 134.44 to 131.95 for the U.S. and from 88.50 to 87.27 for China, and expected first medals rise from 2.98 to 3.31. Table~\ref{tab:medal-forecast} ranks the ten highest reference gold totals. The overlapping U.S. and China gold intervals show uncertainty in their ordering. Appendix~\ref{app:forecast} gives the full list.
+
+\begin{paperinline}{table}
+\centering
+\small
+\caption{Los Angeles 2028 forecast under the Paris 2024 event program and historical eligibility scenario. Shown are the ten delegations with the highest expected gold totals. Brackets give 90\% prediction intervals.}
+\label{tab:medal-forecast}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Rank & Delegation & Expected gold [PI] & Expected total [PI] & Paris gold & Paris total \\
+\midrule
+1 & United States & 44.44 [33, 57] & 134.44 [111, 159] & 40 & 126 \\
+2 & China & 36.85 [27, 47] & 88.50 [70, 108] & 40 & 91 \\
+3 & Japan & 19.85 [13, 28] & 45.96 [34, 59] & 20 & 45 \\
+4 & Australia & 16.66 [9, 25] & 49.95 [35, 66] & 18 & 53 \\
+5 & Great Britain & 15.66 [9, 23] & 63.58 [47, 81] & 14 & 65 \\
+6 & France & 14.51 [8, 22] & 55.54 [41, 71] & 16 & 64 \\
+7 & Netherlands & 12.75 [7, 20] & 33.39 [22, 46] & 15 & 34 \\
+8 & Italy & 12.12 [6, 19] & 39.91 [28, 54] & 12 & 40 \\
+9 & Germany & 11.62 [6, 18] & 31.91 [21, 44] & 12 & 33 \\
+10 & Korea & 10.94 [6, 16] & 28.20 [19, 38] & 13 & 32 \\
+\bottomrule
+\end{tabular}
+\end{paperinline}
+
+\paperfigure[.92][H]{01_medal_forecast.pdf}{The top ten delegations by expected 2028 gold medals. Circles and horizontal intervals show forecasts under the Paris program and historical eligibility scenario. Diamonds show observed Paris totals.}{forecast}
+\newpage
+
+We compare each draw strictly above or below the observed Paris result. Among the 48 ordinary delegations with at least five Paris medals, the largest gold increase probabilities are for the U.S. (69.83\%), Brazil (59.85\%), and Great Britain (57.84\%). The U.S. (70.20\%), Czechia (59.09\%), and Jamaica (54.07\%) lead for total-medal gains. France (81.46\%), Korea (72.07\%), and North Korea (71.07\%) have the highest total-medal decline probabilities. All four gain and decline rankings have the same top three when we lower the threshold to one medal or include all 204 ordinary codes with Paris athlete records. Equal counts account for the remaining probability.
+
+\paperfigure[.92][H]{medal_change_risk.pdf}{The three largest 2028 improvement and decline probabilities for each medal measure among delegations that won at least five medals in Paris. The bars show strict increases or decreases relative to Paris 2024. Unchanged outcomes account for the remaining probability.}{medal-change-risk}
+
+\subsection{First-time medal winners}
+We identify 65 eligible delegations without a historical Summer Olympic medal. The reference forecast gives 22.51\% for exactly two and 23.36\% for exactly three. The chance of at least one is 95.55\%. Across eight seeds, all central 90\% intervals are [1, 6]. Three is the mode for six seeds and two for the others.
+
+\paperfigure[.76][H]{02_first_medal_distribution.pdf}{Simulated first-medal counts across 10,000 Games. The reference forecast places almost equal mass on two and three.}{first-count}
+
+Angola (13.15\%) and Honduras (13.00\%) lead the reference forecast, followed by Guinea (9.01\%) and Mali (8.61\%). Equation~\eqref{eq:first} gives these marginal probabilities. The joint draws provide the count distribution.
+
+\textbf{Sensitivity to how often first medals occur.} Among the earlier forecast candidate pools, 25 first medals occurred in 461 eligible delegation--Games records. We use the pooled beta mean and its 5th and 95th percentiles with a $\mathrm{Beta}(1/2,1/2)$ starting distribution as rate scenarios. This pooling is an approximation across repeated delegations. We then recalibrate only the common first-medal multiplier to match the implied 2028 mean count.
+
+\begin{paperinline}{table}
+\caption{First-medal incidence sensitivity. All four settings allocate the same 329 gold and 715 non-gold slots at the reference roster and event program. Count intervals use 10,000 joint draws per setting.}
+\label{tab:first-sensitivity}
+\small\begin{tabular}{lrrrr}\toprule
+Incidence setting & Expected count & Mode & 90\% PI & At least one\\\midrule
+\input{revision_tables/first_rows.tex}
+\end{tabular}
+\end{paperinline}
+
+Across the settings, Angola remains first among candidates and Honduras remains second. Angola's probability ranges from 11.21\% to 20.61\%. At least one first medal is likely under each setting. The precise count and each delegation's odds depend on the incidence assumption.
+
+\clearpage
+\section{Sports, event mix, and the host}
+A sport can matter because it supplies many medals, because a delegation is especially successful in it, or both. We define its contribution to a delegation as $\sum_c M_{sc}\pi_{isc}$ and divide by the delegation's expected total to obtain its share. Aquatics and athletics each contribute around 30.6 expected medals for the United States. Aquatics accounts for 25.6\% of China's total and 36.8\% of Australia's. Wrestling and judo together account for 36.4\% of Japan's. An event expansion in a concentrated sport can materially change a delegation's projection even if the overall number of events is held fixed.
+
+\paperfigure[.91][H]{sport_profile.pdf}{Expected medal composition of the ten leading delegations. Columns are the nine sports with the largest combined expected contribution to these delegations. Cells report percentages of each delegation's entire projection, rounded to whole percentage points. A dot indicates a share below 0.5\%.}{sport-profile}
+
+To separate the model's home-weight effect from program composition, we remove the U.S. home multiplier while holding the Paris program fixed. Then we restore the home multiplier and change the program. Rio 2016 and Tokyo 2020 mixes are scaled to 329 events by largest-remainder rounding. A separate reallocation shifts eight gold opportunities from lower to higher estimated U.S.-share sports. Sport changes stay within historical adjacent-Games bounds. Silver and bronze supply adjusts with the sport mix. Finally, an eligibility scenario keeps the codes with Paris athlete records in the supplied data.
+
+\begin{paperinline}{table}
+\centering
+\small
+\caption{U.S. expected medal changes relative to the baseline. The gold pool is fixed across all scenarios. The silver and bronze pool varies with the event mix.}
+\label{tab:programme-scenarios}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & Gold pool & Total pool & Gold change & Total change \\
+\midrule
+Paris program (baseline) & 329 & 1044 & +0.00 & +0.00 \\
+Paris program, no home weight & 329 & 1044 & -5.31 & -10.79 \\
+Rio mix at Paris size & 329 & 1047 & -0.87 & -3.64 \\
+Tokyo mix at Paris size & 329 & 1050 & -0.78 & -0.68 \\
+Reallocate 8 events toward U.S. strengths & 329 & 1041 & +3.26 & +3.61 \\
+Paris participants only & 329 & 1044 & +0.15 & +0.59 \\
+\bottomrule
+\end{tabular}
+\end{paperinline}
+
+\textbf{Crossing roster and event program.}
+We keep performance shares fixed before applying a roster restriction and renormalize within each event pool. The Paris-only rule removes RUS and BLR from the 208-code historical roster. Crossing both rosters with the Paris mix and the eight-event reallocation yields the four conditional forecasts below. The host multiplier stays on throughout.
+
+\begin{paperinline}{table}
+\caption{Total-medal means and marginal 90\% prediction intervals across a two-by-two roster and program comparison. Every scenario preserves 329 gold slots.}
+\label{tab:roster-programme}
+\small\begin{tabular}{llrrr}\toprule
+Roster & Program & United States & China & Australia\\\midrule
+\input{revision_tables/roster_rows.tex}
+\end{tabular}
+\end{paperinline}
+
+Restricting the roster adds about 0.59 expected U.S. medals in either program and raises its lower total endpoint from 111 to 112 under the Paris mix. Reallocation adds 3.61 U.S. medals at either roster, alongside a reduction of about 0.71 for China. These specific roster scenarios change two codes. Other participation shifts can have a larger effect, as the Paris replay illustrates.
+
+\paperfigure[.95][H]{programme_decomposition.pdf}{How the eight-event reallocation changes expected medals under historical eligibility. Bars give the pool-size and redistribution contributions. Diamonds give their sum. The total pool shrinks from 1,044 to 1,041 and the gold pool stays at 329.}{programme-responses}
+
+Without home weights, the U.S. loses 5.31 gold and 10.79 total expected medals. Holding the home weights fixed, we decompose the eight-event reallocation by multiplying each delegation's baseline share by the change in medal supply. The rest of its medal change comes from redistribution. The U.S. total rises by 3.61 because redistribution adds 4.00 and the smaller pool subtracts 0.39. China loses 0.95 gold while Australia gains 1.08 total medals with a slight gold decline. These are conditional forecasts under a specified event mix.
+
+\section{Coaching scenarios and medal concentration}
+\subsection{Historical coaching evidence and investment}
+The supplied medal and athlete files lack a coaching roster. We use Lang Ping's U.S. women's volleyball team in 2008 and Chinese women's volleyball team in 2016 as historically documented episodes for interpreting medal performance \cite{lang}. Within a sport, we match each target with five delegations based on the three pre-period medal shares and participation sizes. We use inverse-distance weights and correct for the target's average pre-period gap. The resulting two-edition gaps are then expressed in medals. We apply the same matching to eligible comparison teams as a placebo reference.
+
+\begin{paperinline}{table}\centering\small
+\caption{Matched comparisons for women's indoor volleyball. Placebo tail proportions use the number of eligible comparison gaps at least as large as the observed gap, with a one-count adjustment.}
+\label{tab:coach-cases}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Case-year medals & Case-year gap & Next-edition gap & Placebo tail\\
+\midrule
+United States, 2008 & 1 & $+1.00$ & $+0.90$ & 10.0\%\\
+China, 2016 & 1 & $+0.48$ & $-0.52$ & 22.2\%\\
+\bottomrule
+\end{tabular}
+\end{paperinline}
+
+The U.S. matched gap is +1.00 in 2008 and +0.90 in 2012, when Hugh McCutcheon was head coach \cite{usa-volleyball-coaches}. China's gap moves from +0.48 in 2016 to $-0.52$ in 2020. Before the case Games, the U.S. and its weighted peers won no medals over three editions. China already outperformed its peers in 2004 and 2008.
+
+\paperfigure[.96][H]{coaching_trajectories.pdf}{Observed women's volleyball medals and the matched benchmark. The first three Games show the unadjusted weighted peers. Shading marks the case Games and the following edition. Bands span benchmarks refitted after excluding each of the five original peers in turn.}{coaching-assumptions}
+
+Dropping a peer and rematching leaves the 2008 U.S.\ gap at +1.00 and the 2012 gap at +0.86 to +1.00. China's refits give +0.35 to +0.43 in 2016 and $-0.65$ to $-0.57$ in 2020. These checks address sensitivity to individual peers. Prior differences in China, small placebo pools (nine and eight), and changes in athletes and qualification still limit attribution.
+
+For prospective investments, we use the distribution of sports with sustained positive matched gaps. We retain windows with both gaps positive and an average gain of at least half a medal. Within sports with at least eight such windows and at least 15 forecast medal opportunities, we consider delegations that entered each of the previous three Games and have baseline expectations between 0.5 and 4 medals. The 10th, median, and 90th percentile historical odds multipliers are transferred at half strength on the log-odds scale. If $r$ is the selected scenario odds multiplier and $p$ the model's sport-medal share, the adjusted value is $rp/(1-p+rp)$. The scenario gain sums the share increases multiplied by available medals.
+
+\begin{paperinline}{table}
+\centering
+\small
+\caption{Medal gains if the stated log-odds improvement is achieved. Brackets give the P10--P90 range across positive historical windows under half log-odds transfer.}
+\label{tab:coaching-scenarios}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+NOC & Sport & Baseline & Conditional gain [range] \\
+\midrule
+JPN & Fencing & 3.49 & +1.84 [+0.99, +2.78] \\
+CUB & Wrestling & 3.84 & +1.66 [+0.60, +2.85] \\
+NZL & Cycling & 4.00 & +1.64 [+0.83, +2.74] \\
+\bottomrule
+\end{tabular}
+\end{paperinline}
+
+{\interlinepenalty=10000
+Full log-odds transfer increases the median gains for the three selections to 4.41, 3.97, and 3.86 medals, respectively. The range illustrates the influence of the transfer assumption. The screen selects positive windows. Committees can use these projections to shortlist opportunities for further assessment of trainers, funding, and athlete development.\par}
+
+\subsection{Medal concentration and next-Games downside}
+For delegation $i$ in edition $t$, let $u_{ist}$ be sport $s$'s fraction of its recorded medals. The concentration index $H_{it}=\sum_s u_{ist}^2$ rises when medals come from fewer sports. A downside event requires a decline of at least 25\% and at least two medals at the next Games. The main sample includes 315 delegation-edition observations from 81 delegations that won at least three medals and appeared at the next Games. We discard observations where reconstructed sport counts are outside 85--115\% of the official total.
+
+We fit a linear probability model controlling for initial medal count, earlier medal trend, home status at both Games, and edition effects. We resample delegations 2,000 times to account for repeated observations. A 0.10 increase in concentration corresponds to an estimated $+0.24$ percentage points in downside probability, with a 95\% interval of $[-2.00,+2.78]$. A five-medal entry threshold gives $+0.57$ points, also with a wide interval. Removing individual editions produces both positive and negative estimates. The evidence supports sport-specific contingency planning, while the cross-edition association is too imprecise to use for prescribing diversification targets.
+
+\begin{paperinline}{table}
+\centering
+\small
+\caption{Estimated change in the risk of a decline of at least 25\% and at least two medals, per 0.10 increase in sport medal concentration. Effects are in percentage points and intervals use resampling by delegation.}
+\label{tab:concentration}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Origin medals & Observations & Delegations & Risk change [95\% CI] \\
+\midrule
+At least 3 & 315 & 81 & +0.24 [-2.00, +2.78] \\
+At least 5 & 237 & 60 & +0.57 [-1.98, +6.39] \\
+\bottomrule
+\end{tabular}
+\end{paperinline}
+
+In an independent sensitivity analysis, the minimum starting count varies across 3, 5, and 10 medals, and the relative decline threshold across 20\%, 25\%, and one third. All nine specifications keep a minimum loss of two medals. Point estimates range from $-1.32$ to $+1.02$ percentage points per 0.10 increase in concentration, and every cluster bootstrap interval spans zero.
+
+\paperfigure[.88][H]{downside_threshold_sensitivity.pdf}{Downside risk across three starting medal thresholds (panels) and three decline definitions (rows). The panels share one scale. Each point is paired with a 95\% delegation-cluster bootstrap interval.}{downside-robustness}
+
+\clearpage
+\section{Conclusions and decision implications}
+The fixed medal pools link country forecasts to first-medal chances and sport program decisions. Pooling multiple sources improves marginal probability forecasts against the sport-and-national anchor, with the fixed global coefficients giving the lowest average CRPS in our comparison. The 2028 forecast retains a common reference for comparing scenarios. Its conditional prediction intervals have documented undercoverage for strong teams.
+
+Committees can stress-test medal targets with alternative event mixes. For example, Australia's expected total gain under the host-oriented reallocation coexists with a small drop in gold. Separate targets for gold and total medals preserve that trade-off. First-medal committees can use sport contributions and the conditional probability as planning inputs. The main uncertainties are the eventual program, entry list, and quality of athlete linkage.
+
+\begingroup\small
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+\setlength{\parsep}{0pt}
+\bibitem{comap2025} COMAP. \emph{2025 MCM Problem C: Models for Olympic Medal Tables and official data files}. 2025. \href{https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/problems/}{COMAP 2025 contest materials}.
+\bibitem{team2505964} Team 2505964. \emph{2025 MCM Problem C solution}. Outstanding Winner, Nanjing University of Science and Technology, 2025. \href{https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/}{COMAP contest results}.
+\bibitem{team2507817} Team 2507817. \emph{Olympic Medals Unveiled: A Mathematical Exploration of Achievement Trends}. Outstanding Winner, China Three Gorges University, 2025. \href{https://www.contest.comap.com/undergraduate/contests/mcm/contests/2025/results/}{COMAP contest results}.
+\bibitem{brown} L. D. Brown. In-season prediction of batting averages: A field test of empirical Bayes and Bayes methodologies. \emph{Annals of Applied Statistics}, 2(1), 113--152, 2008. \href{https://doi.org/10.1214/07-AOAS138}{doi:10.1214/07-AOAS138}.
+\bibitem{lang} International Olympic Committee. \emph{Lang Ping and Ra\'ul de Jes\'us Trujillo D\'iaz honoured with IOC Coaches Lifetime Achievement Award}. \href{https://www.olympics.com/ioc/news/lang-ping-and-raul-de-jesus-trujillo-diaz-honoured-with-ioc-coaches-lifetime-achievement-award}{IOC background article}.
+\bibitem{usa-volleyball-coaches} USA Volleyball. \emph{Women's Update: USA Earns Spot in 2017 Grand Champions Cup}. 2016. \href{https://usavolleyball.org/story/womens-update-usa-earns-spot-in-2017-grand-champions-cup/}{U.S. women's coaching chronology}.
+\bibitem{ai} OpenAI. \emph{ChatGPT/Codex} (GPT-6.2 family) and \emph{ImageGen}. See the Report on Use of AI.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\section{2028 forecast by delegation}\label{app:forecast}
+{\small The baseline uses the Paris 2024 event program and historical eligibility rule. Entries are sorted by delegation code. AIN and EOR are the neutral-athlete and refugee categories. Intervals are marginal and conditional on the stated scenario. Means are rounded to two decimals.\par}
+\input{forecast_lookup.tex}
+
+\clearpage
+\section*{Report on Use of AI Tools}
+\phantomsection
+\addcontentsline{toc}{section}{Report on Use of AI Tools}
+
+{\small
+
+\textbf{OpenAI ChatGPT/Codex (GPT-6.2 family) \cite{ai}.}
+
+\textit{Model and data.}
+Codex helped implement and compare sport-based and national-strength forecasts, combine evidence using local reliability weights, and write Python code for fixed-pool medal simulations. It also helped reconstruct sport-level medal counts and merge Lebanon's LIB and LBN codes. A rerun applied that mapping to the forecast and first-medal candidate list. The fitted inputs and observed outcomes came from the official COMAP CSVs \cite{comap2025}.
+
+\textit{Validation and figures.}
+Codex checked historical data cutoffs and ran the six rolling forecasts. It implemented four matched variants with 10,000 draws per held-out edition and fitted each variant's first-medal adjustment using earlier editions. It generated the roster and event-program scenarios, first-medal rate sensitivity, strong-team coverage checks, paired CRPS figure, and award-pool decomposition. For the volleyball figure, it replayed the archived matches and refitted each case after omitting one comparison team at a time. The 2028 reference forecast and original coach case estimates were checked against their archived CSVs. The reproducibility package contains the scripts, settings, and outputs under \texttt{validation/revision}.
+
+\textit{Writing and source checks.}
+Codex drafted and edited the English manuscript using the code, methodology notes, and model results. It prepared the workflow diagram and \LaTeX{} layout. Key numbers were checked against the generated tables. USA Volleyball's coaching chronology was checked to distinguish the 2008 Lang Ping case from the 2012 Games led by Hugh McCutcheon \cite{usa-volleyball-coaches}.
+
+\textbf{OpenAI ImageGen \cite{ai}.}
+ImageGen produced the stadium-and-sprinters banner on the Summary Sheet and the medal-and-track illustration on the contents page. The numerical charts were plotted in Matplotlib from the saved model outputs.
+
+}
+
+\end{document}

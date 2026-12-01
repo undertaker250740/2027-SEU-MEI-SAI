@@ -1,0 +1,3 @@
+﻿statistic,reference,reference_mc_se,between_seed_sd,min_seed,max_seed,pooled_seed_value,analytical_reference
+first_count_mean,2.9938,0.01679690912043046,0.015397674917244636,2.9715,3.0184,2.9877625,2.9837807919068062
+p_first_count_3,0.2336,0.00423120597466018,0.005226512084691712,0.2202,0.238,0.231625,

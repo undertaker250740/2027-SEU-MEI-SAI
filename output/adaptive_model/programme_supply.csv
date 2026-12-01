@@ -1,0 +1,195 @@
+﻿scenario,sport,gold_slots,non_gold_slots,delta_events,usa_expected_total
+paris_baseline,Aquatics,49,98,0,30.618083084969953
+paris_baseline,Archery,5,10,0,1.5767374120837165
+paris_baseline,Athletics,48,97,0,30.586738596267278
+paris_baseline,Badminton,5,10,0,0.5802257063940639
+paris_baseline,Basketball,4,8,0,3.1490318545926774
+paris_baseline,Boxing,13,39,0,2.9385395762508857
+paris_baseline,Breaking,2,4,0,1.140476424156179
+paris_baseline,Canoeing,16,33,0,2.351952953296627
+paris_baseline,Cycling,22,44,0,5.91639941831907
+paris_baseline,Equestrian,6,12,0,1.6434391635175165
+paris_baseline,Fencing,12,24,0,4.94367766713146
+paris_baseline,Field hockey,2,4,0,0.288451649616834
+paris_baseline,Football,2,4,0,1.0946368226905565
+paris_baseline,Golf,2,4,0,1.364250033667844
+paris_baseline,Gymnastics,18,37,0,8.693768541739718
+paris_baseline,Handball,2,4,0,0.0
+paris_baseline,Judo,15,45,0,1.431482079031628
+paris_baseline,Modern Pentathlon,2,4,0,0.22897683934144222
+paris_baseline,Rowing,14,28,0,3.577382753994322
+paris_baseline,Rugby,2,4,0,0.8690295399972063
+paris_baseline,Sailing,10,20,0,1.75548476399397
+paris_baseline,Shooting,15,30,0,5.509883665447621
+paris_baseline,Skateboarding,4,8,0,2.697552084589153
+paris_baseline,Sport Climbing,4,8,0,1.9413402760603473
+paris_baseline,Surfing,2,4,0,1.3621405364103034
+paris_baseline,Table Tennis,5,10,0,0.5611482206475522
+paris_baseline,Taekwondo,8,24,0,1.79292212631933
+paris_baseline,Tennis,5,10,0,1.8082827888934816
+paris_baseline,Triathlon,3,6,0,0.8151755130050662
+paris_baseline,Volleyball,4,8,0,2.2965231775114137
+paris_baseline,Weightlifting,10,20,0,2.292687071218982
+paris_baseline,Wrestling,18,54,0,8.612730629696664
+paris_no_home,Aquatics,49,98,0,28.169815690274547
+paris_no_home,Archery,5,10,0,1.469129760262002
+paris_no_home,Athletics,48,97,0,28.146043172753046
+paris_no_home,Badminton,5,10,0,0.5377782185377905
+paris_no_home,Basketball,4,8,0,2.938550799098284
+paris_no_home,Boxing,13,39,0,2.7239451952199816
+paris_no_home,Breaking,2,4,0,1.0696180952183765
+paris_no_home,Canoeing,16,33,0,2.16298573012952
+paris_no_home,Cycling,22,44,0,5.35435472983428
+paris_no_home,Equestrian,6,12,0,1.529567474939607
+paris_no_home,Fencing,12,24,0,4.493241037662578
+paris_no_home,Field hockey,2,4,0,0.26688562838939994
+paris_no_home,Football,2,4,0,1.0033445209029868
+paris_no_home,Golf,2,4,0,1.2729505453598042
+paris_no_home,Gymnastics,18,37,0,7.929770814216687
+paris_no_home,Handball,2,4,0,0.0
+paris_no_home,Judo,15,45,0,1.3219796134006472
+paris_no_home,Modern Pentathlon,2,4,0,0.21211082485436936
+paris_no_home,Rowing,14,28,0,3.267394953625998
+paris_no_home,Rugby,2,4,0,0.8136572174229937
+paris_no_home,Sailing,10,20,0,1.6259687100604427
+paris_no_home,Shooting,15,30,0,5.026513754534115
+paris_no_home,Skateboarding,4,8,0,2.545224485348527
+paris_no_home,Sport Climbing,4,8,0,1.81919224289034
+paris_no_home,Surfing,2,4,0,1.2643010325793784
+paris_no_home,Table Tennis,5,10,0,0.5200147622287169
+paris_no_home,Taekwondo,8,24,0,1.6478290731533582
+paris_no_home,Tennis,5,10,0,1.682901141923071
+paris_no_home,Triathlon,3,6,0,0.7526565522577812
+paris_no_home,Volleyball,4,8,0,2.124688255484079
+paris_no_home,Weightlifting,10,20,0,2.0794874574789963
+paris_no_home,Wrestling,18,54,0,7.876801642619144
+2016_mix_at_paris_size,Aquatics,50,100,1,31.24294192343873
+2016_mix_at_paris_size,Archery,4,8,-1,1.2613899296669733
+2016_mix_at_paris_size,Athletics,51,103,3,32.48693845899278
+2016_mix_at_paris_size,Badminton,6,12,1,0.6962708476728767
+2016_mix_at_paris_size,Basketball,2,4,-2,1.5745159272963387
+2016_mix_at_paris_size,Boxing,14,42,1,3.1645810821163387
+2016_mix_at_paris_size,Breaking,0,0,-2,0.0
+2016_mix_at_paris_size,Canoeing,17,35,1,2.4952043508414414
+2016_mix_at_paris_size,Cycling,19,38,-3,5.109617679457379
+2016_mix_at_paris_size,Equestrian,7,14,1,1.9173456907704358
+2016_mix_at_paris_size,Fencing,11,22,-1,4.531704528203839
+2016_mix_at_paris_size,Field hockey,2,4,0,0.288451649616834
+2016_mix_at_paris_size,Football,2,4,0,1.0946368226905565
+2016_mix_at_paris_size,Golf,2,4,0,1.364250033667844
+2016_mix_at_paris_size,Gymnastics,19,39,1,9.16843081212511
+2016_mix_at_paris_size,Handball,2,4,0,0.0
+2016_mix_at_paris_size,Judo,15,45,0,1.431482079031628
+2016_mix_at_paris_size,Modern Pentathlon,2,4,0,0.22897683934144222
+2016_mix_at_paris_size,Rowing,15,30,1,3.832910093565345
+2016_mix_at_paris_size,Rugby,2,4,0,0.8690295399972063
+2016_mix_at_paris_size,Sailing,11,22,1,1.931033240393367
+2016_mix_at_paris_size,Shooting,16,32,1,5.877209243144129
+2016_mix_at_paris_size,Skateboarding,0,0,-4,0.0
+2016_mix_at_paris_size,Sport Climbing,0,0,-4,0.0
+2016_mix_at_paris_size,Surfing,0,0,-2,0.0
+2016_mix_at_paris_size,Table Tennis,4,8,-1,0.44891857651804173
+2016_mix_at_paris_size,Taekwondo,9,27,1,2.017037392109246
+2016_mix_at_paris_size,Tennis,6,12,1,2.1699393466721784
+2016_mix_at_paris_size,Triathlon,2,4,-1,0.5434503420033775
+2016_mix_at_paris_size,Volleyball,4,8,0,2.2965231775114137
+2016_mix_at_paris_size,Weightlifting,16,32,6,3.6682993139503717
+2016_mix_at_paris_size,Wrestling,19,57,1,9.091215664679812
+2020_mix_at_paris_size,Aquatics,47,94,-2,29.368365408032403
+2020_mix_at_paris_size,Archery,5,10,0,1.5767374120837165
+2020_mix_at_paris_size,Athletics,46,93,-2,29.319938687783612
+2020_mix_at_paris_size,Badminton,5,10,0,0.5802257063940639
+2020_mix_at_paris_size,Baseball/Softball,2,4,2,2.0713892864270225
+2020_mix_at_paris_size,Basketball,4,8,0,3.1490318545926774
+2020_mix_at_paris_size,Boxing,13,39,0,2.9385395762508857
+2020_mix_at_paris_size,Breaking,0,0,-2,0.0
+2020_mix_at_paris_size,Canoeing,15,31,-1,2.2087015557518126
+2020_mix_at_paris_size,Cycling,21,42,-1,5.64747217203184
+2020_mix_at_paris_size,Equestrian,6,12,0,1.6434391635175165
+2020_mix_at_paris_size,Fencing,12,24,0,4.94367766713146
+2020_mix_at_paris_size,Field hockey,2,4,0,0.288451649616834
+2020_mix_at_paris_size,Football,2,4,0,1.0946368226905565
+2020_mix_at_paris_size,Golf,2,4,0,1.364250033667844
+2020_mix_at_paris_size,Gymnastics,17,35,-1,8.21910627135433
+2020_mix_at_paris_size,Handball,2,4,0,0.0
+2020_mix_at_paris_size,Judo,14,42,-1,1.3360499404295196
+2020_mix_at_paris_size,Karate,8,24,8,2.7842528472557944
+2020_mix_at_paris_size,Modern Pentathlon,2,4,0,0.22897683934144222
+2020_mix_at_paris_size,Rowing,14,28,0,3.577382753994322
+2020_mix_at_paris_size,Rugby,2,4,0,0.8690295399972063
+2020_mix_at_paris_size,Sailing,10,20,0,1.75548476399397
+2020_mix_at_paris_size,Shooting,14,28,-1,5.142558087751112
+2020_mix_at_paris_size,Skateboarding,4,8,0,2.697552084589153
+2020_mix_at_paris_size,Sport Climbing,2,4,-2,0.9706701380301737
+2020_mix_at_paris_size,Surfing,2,4,0,1.3621405364103034
+2020_mix_at_paris_size,Table Tennis,5,10,0,0.5611482206475522
+2020_mix_at_paris_size,Taekwondo,8,24,0,1.79292212631933
+2020_mix_at_paris_size,Tennis,5,10,0,1.8082827888934816
+2020_mix_at_paris_size,Triathlon,3,6,0,0.8151755130050662
+2020_mix_at_paris_size,Volleyball,4,8,0,2.2965231775114137
+2020_mix_at_paris_size,Weightlifting,14,28,4,3.2097618997065753
+2020_mix_at_paris_size,Wrestling,17,51,-1,8.134245594713516
+host_favoured_reallocation,Aquatics,50,100,1,31.24294192343873
+host_favoured_reallocation,Archery,4,8,-1,1.2613899296669733
+host_favoured_reallocation,Athletics,49,99,1,31.220138550509112
+host_favoured_reallocation,Badminton,5,10,0,0.5802257063940639
+host_favoured_reallocation,Basketball,6,12,2,4.723547781889017
+host_favoured_reallocation,Boxing,11,33,-2,2.4864565645199805
+host_favoured_reallocation,Breaking,2,4,0,1.140476424156179
+host_favoured_reallocation,Canoeing,16,33,0,2.351952953296627
+host_favoured_reallocation,Cycling,22,44,0,5.91639941831907
+host_favoured_reallocation,Equestrian,6,12,0,1.6434391635175165
+host_favoured_reallocation,Fencing,12,24,0,4.94367766713146
+host_favoured_reallocation,Field hockey,2,4,0,0.288451649616834
+host_favoured_reallocation,Football,2,4,0,1.0946368226905565
+host_favoured_reallocation,Golf,4,8,2,2.728500067335688
+host_favoured_reallocation,Gymnastics,18,37,0,8.693768541739718
+host_favoured_reallocation,Handball,2,4,0,0.0
+host_favoured_reallocation,Judo,14,42,-1,1.3360499404295196
+host_favoured_reallocation,Modern Pentathlon,2,4,0,0.22897683934144222
+host_favoured_reallocation,Rowing,14,28,0,3.577382753994322
+host_favoured_reallocation,Rugby,1,2,-1,0.43451476999860317
+host_favoured_reallocation,Sailing,9,18,-1,1.5799362875945728
+host_favoured_reallocation,Shooting,15,30,0,5.509883665447621
+host_favoured_reallocation,Skateboarding,4,8,0,2.697552084589153
+host_favoured_reallocation,Sport Climbing,4,8,0,1.9413402760603473
+host_favoured_reallocation,Surfing,4,8,2,2.724281072820607
+host_favoured_reallocation,Table Tennis,4,8,-1,0.44891857651804173
+host_favoured_reallocation,Taekwondo,8,24,0,1.79292212631933
+host_favoured_reallocation,Tennis,4,8,-1,1.4466262311147853
+host_favoured_reallocation,Triathlon,3,6,0,0.8151755130050662
+host_favoured_reallocation,Volleyball,4,8,0,2.2965231775114137
+host_favoured_reallocation,Weightlifting,10,20,0,2.292687071218982
+host_favoured_reallocation,Wrestling,18,54,0,8.612730629696664
+paris_roster_only,Aquatics,49,98,0,30.72978620310485
+paris_roster_only,Archery,5,10,0,1.5844848557735067
+paris_roster_only,Athletics,48,97,0,30.6407610838645
+paris_roster_only,Badminton,5,10,0,0.5808312103476544
+paris_roster_only,Basketball,4,8,0,3.151495217834851
+paris_roster_only,Boxing,13,39,0,2.951398040315412
+paris_roster_only,Breaking,2,4,0,1.140476424156179
+paris_roster_only,Canoeing,16,33,0,2.372384676804719
+paris_roster_only,Cycling,22,44,0,5.932915199145164
+paris_roster_only,Equestrian,6,12,0,1.6458933502174018
+paris_roster_only,Fencing,12,24,0,4.987744494433402
+paris_roster_only,Field hockey,2,4,0,0.288451649616834
+paris_roster_only,Football,2,4,0,1.0946368226905565
+paris_roster_only,Golf,2,4,0,1.3651067312870349
+paris_roster_only,Gymnastics,18,37,0,8.824755979761598
+paris_roster_only,Handball,2,4,0,0.0
+paris_roster_only,Judo,15,45,0,1.4355105614964625
+paris_roster_only,Modern Pentathlon,2,4,0,0.23016409104746924
+paris_roster_only,Rowing,14,28,0,3.5816937351501767
+paris_roster_only,Rugby,2,4,0,0.8690295399972063
+paris_roster_only,Sailing,10,20,0,1.760299514158361
+paris_roster_only,Shooting,15,30,0,5.53698833408928
+paris_roster_only,Skateboarding,4,8,0,2.697552084589153
+paris_roster_only,Sport Climbing,4,8,0,1.9413402760603473
+paris_roster_only,Surfing,2,4,0,1.3621405364103036
+paris_roster_only,Table Tennis,5,10,0,0.5620656071382123
+paris_roster_only,Taekwondo,8,24,0,1.7966065606183292
+paris_roster_only,Tennis,5,10,0,1.8135585692807705
+paris_roster_only,Triathlon,3,6,0,0.8166008945439482
+paris_roster_only,Volleyball,4,8,0,2.3017655370696324
+paris_roster_only,Weightlifting,10,20,0,2.2994108344203568
+paris_roster_only,Wrestling,18,54,0,8.728718935824768

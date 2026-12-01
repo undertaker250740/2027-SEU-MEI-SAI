@@ -1,0 +1,8 @@
+{
+  "simulation_draws_per_scenario": 10000,
+  "base_seed": 2025,
+  "forecast_seed": 2034,
+  "incidence_candidates": 65,
+  "incidence_history_cases": 25,
+  "incidence_history_exposures": 461
+}

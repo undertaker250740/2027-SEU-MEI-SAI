@@ -1,0 +1,17 @@
+Size-conditioned first-medal calibration
+
+The published adaptive forecast multiplies each first-medal candidate's sport-by-medal-class shares by the same factor before normalizing. The challenger uses exp(alpha + beta * z), where z is log(1 + the mean delegation size over the previous three Games), standardized within the forecast-time candidate set and clipped to [-3, 3]. This is an extra adjustment to the shares of first-medal candidates. The base model already uses participation information.
+
+At each 2004–2024 origin, both variants use the same adaptive pre-calibration shares, candidate definition, program, and dispersion. The original dispersion is selected by its interval score at earlier origins only. Challenger coefficients minimize prior-origins-only Bernoulli negative log likelihood after fixed-pool normalization, with penalties 0.25 * alpha^2 + 2 * beta^2. Both models take no calibration adjustment in 2004 because no prior calibration origin exists. Mean metrics weight the six editions equally. The replay checks every edition's original mean absolute errors, first-medal Brier score, and expected number of first medalists against the published results. It also checks the gold and non-gold medal totals for both variants.
+
+Uniform versus size-conditioned mean scores:
+  First-medal Brier:             0.05037314 -> 0.05079438
+  First-medal log loss:          0.20532861 -> 0.20831143
+  First-count absolute error:    1.59897825 -> 1.60566925
+  Gold medal MAE:                0.65186616 -> 0.65189203
+  Total medal MAE:               1.46953711 -> 1.46973503
+
+The fitted challenger increased the Brier score at all five usable origins. The average absolute count error and both medal MAEs increased. We retain the published uniform calibration for the 2028 forecast. The extra size term is a sensitivity test evaluated on six historical editions.
+
+Reproduction (PowerShell, from this directory):
+& 'F:\PythonEnvs\SRTP-venv\Scripts\python.exe' -B '.\compare_first_calibration.py'

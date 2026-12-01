@@ -1,0 +1,78 @@
+Validation of the frozen 2028 forecast results
+
+Reproduce from F:\美赛:
+    & F:\PythonEnvs\SRTP-venv\Scripts\python.exe .\编程交付\validation\robustness\validate_robustness.py
+
+The audit reads the official contest inputs and the already released model output.
+It does not change the contest inputs, estimate alternative forecast coefficients, or
+choose among models. The concentration analysis independently re-estimates the
+downside association on the released analysis panel.
+
+1. Reconcile the two sources.
+For each Olympics from 1992 through 2024, separately count gold, silver, and bronze
+in the official medal table and once per athlete-table key (edition, NOC, discipline,
+event, medal color). Match names by edition and use the model's alias dictionary
+when the name has no single match. Check the result per NOC against the model's
+two-class arrays. Edition totals compare only NOCs listed in the official medal
+table, with athlete-only categories reported separately. A discrepancy is a
+source difference, and does not establish which record is wrong.
+
+Use edition_reconciliation.csv for two-sided edition gaps. Columns 'undercount'
+and 'overcount' are sums of the opposing delegation-level total gaps before
+their cancellation. Bronze/silver/gold gaps are reconstructed minus official.
+Beijing 2008 nets -1 (33 fewer and 32 more), and London 2012 nets 0 (29 fewer and
+29 more). In Paris 2024, 83 of 91 official medal-winning NOCs match in all three
+colors. The official total is 1,039 versus 1,022 reconstructed on the same
+NOCs. Athlete records also show a separate five-medal AIN category not in the
+official table. Use paris_reconciliation_by_noc.csv for its eight official-table
+NOC discrepancies and sport_programme_reconciliation.csv for event-level gold
+coverage by sport. Gold minus event count is a coverage indicator, because tied
+awards and other rules can cause differences even with complete reporting.
+
+2. Compare programme scenarios.
+All scenarios preserve the 329 gold slots. The total medal pools differ with
+discipline-specific medal allocation and are separately conserved. Paris-only
+eligibility retains 206 strictly positive projected NOCs out of 208 initially,
+while the 65 first-medal candidates remain the same. Audit columns are in
+programme_checks.csv. To compare composition at different total pool sizes,
+decompose the raw change T_i^s - T_i^0 into a pool-size term
+T_i^0 * (M_s/M_0 - 1) and the residual T_i^s - T_i^0 * M_s/M_0. The latter sums
+to zero and is an accounting adjustment around baseline shares, not an
+independent causal estimate. See programme_delegation_effects.csv. The
+host-favored mix changes the U.S. by +3.61 total medals, equal to -0.39 for pool
+size plus +4.00 for redistribution. Korea and Australia move by -1.52 and
++1.08 total medals, respectively. Sport-specific changes for the U.S., and
+the gold events allocated to each sport relative to baseline, are in
+programme_sport_effects.csv.
+
+3. Compare finite Monte Carlo samples.
+Reconstruct the count variance using the published 10,000-draw first-medal
+probability mass function. The simulated count mean is 2.9938, compared with
+the analytic expectation of 2.9838. Its Monte Carlo SE is reported in seed_precision_summary.csv.
+The event 'exactly three' has a 0.423 percentage-point Monte Carlo SE. Across
+eight sets of 10,000 draws, its estimated probability ranges from 22.02%
+to 23.80%. The seed range quantifies sampling variability for a fixed model and
+does not give a 2028 forecast interval. See seed_precision.csv and
+seed_precision_summary.csv. Neither the seed range nor the analytic comparison
+incorporates programme uncertainty or the error from estimating the model.
+
+4. Check dependence on downstream assumptions.
+coaching_transfer.csv reproduces the proposed Jap. fencing, Cub. wrestling, and
+N.Z. cycling medal gains. Gains at 50% and 100% transfer match the freeze
+exactly. It varies the fraction of historical log-odds change transferred from
+0% to 100%, and uses the published P10, median, and P90 positive-window multipliers.
+The bands are scenario percentiles from selected improvement windows, not
+causal effects or confidence intervals.
+
+concentration_grid.csv uses the original controlled linear probability
+specification and the frozen panel. It crosses current medal floors of 3, 5,
+and 10 with downside definitions of losses of at least 2 medals and at least
+20%, 25%, or one third. Each interval uses 2,000 delegation-cluster bootstrap
+resamples with seed 92025. The 25% specifications at floors of 3 and 5
+reproduce the original point estimates. Across the nine specifications, the
+association per 0.10 HHI ranges from -1.32 to +1.02 percentage points. All
+intervals include zero. The largest medal floor leaves 38 delegation clusters
+and the intervals widen substantially. The outcome retains the original
+inclusion restriction to delegations participating at the next Games, so this
+check does not address attrition. Additional leave-one-edition estimates are
+in concentration_leave_one_edition.csv.

@@ -1,0 +1,39 @@
+Delegation-level rolling validation
+
+Reproduce from F:\美赛 with:
+  & 'F:\PythonEnvs\SRTP-venv\Scripts\python.exe' -B '.\编程交付\validation\rolling\audit_rolling.py'
+
+The canonical-delegation model was rerun at the six official historical forecast origins
+from 2004 to 2024, keeping the released tuning history, seed 2025 and 1,200
+joint allocation draws per origin and concentration trial. Era labels follow
+COMAP. Published per-edition point errors, interval metrics and calibrated
+first-medal scores were independently recovered from delegation records.
+
+The 1,251 evaluated delegation-edition records are the published union of
+forecast-eligible delegations, observed entrants and observed medal winners.
+Each row has equal weight in the pooled summaries. The preceding-edition
+baseline forecasts unchanged gold and total counts as point predictions.
+The baseline has no probabilistic interval.
+
+Pooled gold MAE is 0.652 vs 0.671 for the baseline, and total MAE is 1.472
+vs 1.498. Nominal 90% intervals cover 95.0% of gold and 92.2% of total outcomes.
+Their mean widths are 2.04 and 4.64 medals. In the 20+ previous-total-medal
+group (n=78), gold and total coverage fall to 84.6% for both, and total MAE
+is 7.87 compared with 8.81 for the baseline. In the zero-previous-total group
+(n=745), total MAE is 0.353 compared with 0.282. Groups use previous-edition
+medal totals, so they do not depend on the held-out outcome.
+
+First-medal scores compare identical adaptive shares and concentration at each
+origin, before and after the model's rolling first-medal adjustment. Among
+461 eligible candidate-delegation editions, 25 first medals were observed.
+Adjustment lifts the sum of expected first medals from 10.68 to 17.25,
+lowers the Brier score from 0.05163 to 0.05078, and lowers log loss from
+0.21894 to 0.20654. The forecast still underpredicts aggregate first medals.
+Calibration-bin estimates are descriptive because NOCs recur across editions
+and allocations share a fixed medal supply. Empty bins have no rate.
+
+Files
+  rolling_delegation.csv        Full audit rows for scatter and diagnostics
+  rolling_metrics.csv           Pooled and grouped errors and interval metrics
+  first_medal_scores.csv         Calibrated and unadjusted Brier/log-loss scores
+  first_medal_calibration.csv    Fixed reliability bins, counts and rates
